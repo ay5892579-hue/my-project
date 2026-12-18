@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="cpu-title cpu-description">
+  <title id="cpu-title">رسم توضيحي لمعالج مركزي</title>
+  <desc id="cpu-description">شريحة معالج تضم أربع أنوية وذاكرة مخبأة ووحدة لإدارة الطاقة والساعة.</desc>
+  <defs>
+    <linearGradient id="cpu-board" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#07162d"/>
+      <stop offset="1" stop-color="#0b3158"/>
+    </linearGradient>
+    <linearGradient id="cpu-package" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#263d58"/>
+      <stop offset="1" stop-color="#10243c"/>
+    </linearGradient>
+    <linearGradient id="cpu-die" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#102945"/>
+      <stop offset="1" stop-color="#0b1c32"/>
+    </linearGradient>
+    <linearGradient id="cpu-core" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#e89c54"/>
+      <stop offset="1" stop-color="#8f4d26"/>
+    </linearGradient>
+    <linearGradient id="cpu-cache" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#3989ad"/>
+      <stop offset="1" stop-color="#174567"/>
+    </linearGradient>
+    <linearGradient id="cpu-power" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#c46436"/>
+      <stop offset="1" stop-color="#71351f"/>
+    </linearGradient>
+    <linearGradient id="cpu-pin" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#76512d"/>
+      <stop offset=".5" stop-color="#f1bf70"/>
+      <stop offset="1" stop-color="#8c6136"/>
+    </linearGradient>
+    <pattern id="cpu-pin-row" width="32" height="14" patternUnits="userSpaceOnUse">
+      <rect x="7" y="2" width="18" height="9" rx="3" fill="url(#cpu-pin)"/>
+    </pattern>
+    <pattern id="cpu-pin-column" width="14" height="32" patternUnits="userSpaceOnUse">
+      <rect x="2" y="7" width="9" height="18" rx="3" fill="url(#cpu-pin)"/>
+    </pattern>
+    <filter id="cpu-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+  <rect width="760" height="520" rx="30" fill="url(#cpu-board)"/>
+  <g fill="none" stroke="#52a7de" stroke-linecap="round" stroke-width="3" opacity=".34">
+    <path d="M22 112h92v42h48M22 208h76v-34h47M22 392h88v-40h49M738 112h-78v45h-44M738 230h-72v-36h-51M738 388h-88v-37h-48"/>
+    <path d="M180 28v38h50M584 28v38h-48M180 492v-34h54M584 492v-34h-48"/>
+  </g>
+  <g fill="#55b5ef" opacity=".62">
+    <circle cx="114" cy="154" r="4"/><circle cx="98" cy="174" r="4"/><circle cx="110" cy="352" r="4"/>
+    <circle cx="660" cy="157" r="4"/><circle cx="666" cy="194" r="4"/><circle cx="650" cy="351" r="4"/>
+    <circle cx="230" cy="66" r="4"/><circle cx="536" cy="66" r="4"/><circle cx="234" cy="458" r="4"/><circle cx="536" cy="458" r="4"/>
+  </g>
+  <ellipse cx="382" cy="270" rx="255" ry="180" fill="#1687f7" opacity=".12" filter="url(#cpu-glow)"/>
+  <rect x="152" y="48" width="456" height="18" rx="8" fill="url(#cpu-pin-row)" opacity=".92"/>
+  <rect x="152" y="454" width="456" height="18" rx="8" fill="url(#cpu-pin-row)" opacity=".92"/>
+  <rect x="132" y="91" width="18" height="338" rx="8" fill="url(#cpu-pin-column)" opacity=".92"/>
+  <rect x="610" y="91" width="18" height="338" rx="8" fill="url(#cpu-pin-column)" opacity=".92"/>
+  <rect x="110" y="72" width="540" height="376" rx="30" fill="url(#cpu-package)" stroke="#8195a9" stroke-width="4"/>
+  <rect x="144" y="101" width="472" height="318" rx="22" fill="url(#cpu-die)" stroke="#9bb6cb" stroke-width="2"/>
+  <path d="M164 121h432M164 399h432" stroke="#6b8da9" stroke-width="2" opacity=".42"/>
+  <g fill="url(#cpu-core)" stroke="#ffd398" stroke-width="2">
+    <rect x="184" y="145" width="116" height="96" rx="12"/>
+    <rect x="316" y="145" width="116" height="96" rx="12"/>
+    <rect x="184" y="257" width="116" height="96" rx="12"/>
+    <rect x="316" y="257" width="116" height="96" rx="12"/>
+  </g>
+  <g fill="none" stroke="#ffe0ad" stroke-width="2" opacity=".68">
+    <path d="M201 164h82v58h-82zM333 164h82v58h-82zM201 276h82v58h-82zM333 276h82v58h-82z"/>
+    <path d="M214 177h56v32h-56zM346 177h56v32h-56zM214 289h56v32h-56zM346 289h56v32h-56z"/>
+  </g>
+  <g fill="#fff1d9" font-family="Tajawal,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">
+    <text x="242" y="237">نواة 01</text><text x="374" y="237">نواة 02</text>
+    <text x="242" y="349">نواة 03</text><text x="374" y="349">نواة 04</text>
+  </g>
+  <rect x="450" y="145" width="138" height="128" rx="12" fill="url(#cpu-cache)" stroke="#9ee4ff" stroke-width="2"/>
+  <g fill="none" stroke="#c6f0ff" stroke-width="2" opacity=".65">
+    <path d="M466 165h106v18H466zM466 193h106v18H466zM466 221h106v18H466zM466 249h106v8H466z"/>
+  </g>
+  <text x="519" y="287" fill="#d8f6ff" font-family="Tajawal,Arial,sans-serif" font-size="16" font-weight="700" text-anchor="middle">ذاكرة مخبأة</text>
+  <rect x="450" y="293" width="138" height="60" rx="12" fill="url(#cpu-power)" stroke="#ffc28e" stroke-width="2"/>
+  <g fill="none" stroke="#ffddb8" stroke-linecap="round" stroke-width="3">
+    <path d="M469 322h21l10-13 12 25 10-17h11"/>
+    <path d="M548 310v24M540 322h16"/>
+  </g>
+  <text x="519" y="375" fill="#ffe5cc" font-family="Tajawal,Arial,sans-serif" font-size="15" font-weight="700" text-anchor="middle">إدارة الطاقة والساعة</text>
+  <path d="M204 376h224" stroke="#71b4e4" stroke-width="2" opacity=".58"/>
+  <g fill="#8bd6ff">
+    <circle cx="205" cy="376" r="4"/><circle cx="262" cy="376" r="4"/><circle cx="319" cy="376" r="4"/><circle cx="376" cy="376" r="4"/><circle cx="428" cy="376" r="4"/>
+  </g>
+</svg>

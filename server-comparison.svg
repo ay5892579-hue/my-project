@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="مقارنة خوادم قديمة وحديثة">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06182f"/><stop offset="1" stop-color="#0e4e92"/></linearGradient></defs>
+  <rect width="760" height="340" rx="24" fill="url(#b)"/>
+  <g transform="translate(55 65)">
+    <rect width="240" height="210" rx="12" fill="#09182e" stroke="#74b7ef" stroke-width="4"/>
+    <g fill="#1b65ad" stroke="#9fd3ff" stroke-width="2"><rect x="20" y="25" width="200" height="35"/><rect x="20" y="70" width="200" height="35"/><rect x="20" y="115" width="200" height="35"/></g>
+  </g>
+  <g stroke="#9ad4ff" stroke-width="6"><path d="M330 170h100"/><path d="M410 150l20 20-20 20"/></g>
+  <g transform="translate(465 35)">
+    <rect width="240" height="270" rx="12" fill="#07172d" stroke="#74b7ef" stroke-width="4"/>
+    <g fill="#1687f7" stroke="#b8e2ff" stroke-width="2"><rect x="20" y="20" width="95" height="62"/><rect x="125" y="20" width="95" height="62"/><rect x="20" y="92" width="95" height="62"/><rect x="125" y="92" width="95" height="62"/><rect x="20" y="164" width="200" height="62"/></g>
+  </g>
+</svg>

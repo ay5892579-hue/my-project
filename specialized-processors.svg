@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="معالجات متخصصة">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#07172f"/><stop offset="1" stop-color="#124a86"/></linearGradient></defs>
+  <rect width="760" height="340" rx="24" fill="url(#b)"/>
+  <g transform="translate(60 55)">
+    <rect width="640" height="230" rx="20" fill="#09203b" stroke="#64b2f5" stroke-width="5"/>
+    <g fill="#1687f7" stroke="#ace0ff" stroke-width="2">
+      <circle cx="90" cy="115" r="58"/><rect x="180" y="55" width="180" height="120" rx="12"/><rect x="390" y="55" width="180" height="120" rx="12"/>
+    </g>
+    <g fill="#d5efff" font-family="Arial" font-weight="700" font-size="28" text-anchor="middle"><text x="90" y="125">GPU</text><text x="270" y="125">TPU</text><text x="480" y="125">NPU</text></g>
+  </g>
+  <g stroke="#88caff" stroke-width="4" fill="none"><path d="M150 285h460"/><path d="M210 285v25M380 285v25M550 285v25"/></g>
+</svg>

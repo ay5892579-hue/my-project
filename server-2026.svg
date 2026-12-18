@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="خوادم حديثة عالية الكثافة في مركز بيانات">
+  <defs>
+    <linearGradient id="modern-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06162d"/><stop offset=".55" stop-color="#0a3970"/><stop offset="1" stop-color="#146bb2"/></linearGradient>
+    <linearGradient id="modern-rack" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14365a"/><stop offset="1" stop-color="#071a31"/></linearGradient>
+  </defs>
+  <rect width="760" height="340" fill="url(#modern-bg)"/>
+  <path d="M0 282H760" stroke="#82c9ff" stroke-opacity=".45" stroke-width="2"/>
+  <g fill="#82c9ff" opacity=".25">
+    <circle cx="95" cy="66" r="2"/><circle cx="130" cy="98" r="2"/><circle cx="665" cy="74" r="2"/>
+    <circle cx="630" cy="118" r="2"/><circle cx="86" cy="185" r="2"/><circle cx="686" cy="210" r="2"/>
+  </g>
+  <g transform="translate(116 36)">
+    <g fill="url(#modern-rack)" stroke="#82c9ff" stroke-width="3">
+      <rect x="0" y="0" width="148" height="250" rx="9"/>
+      <rect x="190" y="0" width="148" height="250" rx="9"/>
+      <rect x="380" y="0" width="148" height="250" rx="9"/>
+    </g>
+    <g fill="#123d68" stroke="#4faeff" stroke-width="1.5">
+      <rect x="12" y="14" width="124" height="28" rx="4"/><rect x="12" y="49" width="124" height="28" rx="4"/><rect x="12" y="84" width="124" height="28" rx="4"/><rect x="12" y="119" width="124" height="28" rx="4"/><rect x="12" y="154" width="124" height="28" rx="4"/><rect x="12" y="189" width="124" height="28" rx="4"/>
+      <rect x="202" y="14" width="124" height="28" rx="4"/><rect x="202" y="49" width="124" height="28" rx="4"/><rect x="202" y="84" width="124" height="28" rx="4"/><rect x="202" y="119" width="124" height="28" rx="4"/><rect x="202" y="154" width="124" height="28" rx="4"/><rect x="202" y="189" width="124" height="28" rx="4"/>
+      <rect x="392" y="14" width="124" height="28" rx="4"/><rect x="392" y="49" width="124" height="28" rx="4"/><rect x="392" y="84" width="124" height="28" rx="4"/><rect x="392" y="119" width="124" height="28" rx="4"/><rect x="392" y="154" width="124" height="28" rx="4"/><rect x="392" y="189" width="124" height="28" rx="4"/>
+    </g>
+    <g fill="#8feaff">
+      <circle cx="26" cy="28" r="3"/><circle cx="26" cy="63" r="3"/><circle cx="26" cy="98" r="3"/><circle cx="26" cy="133" r="3"/><circle cx="26" cy="168" r="3"/><circle cx="26" cy="203" r="3"/>
+      <circle cx="216" cy="28" r="3"/><circle cx="216" cy="63" r="3"/><circle cx="216" cy="98" r="3"/><circle cx="216" cy="133" r="3"/><circle cx="216" cy="168" r="3"/><circle cx="216" cy="203" r="3"/>
+      <circle cx="406" cy="28" r="3"/><circle cx="406" cy="63" r="3"/><circle cx="406" cy="98" r="3"/><circle cx="406" cy="133" r="3"/><circle cx="406" cy="168" r="3"/><circle cx="406" cy="203" r="3"/>
+    </g>
+  </g>
+  <path d="M77 292h606" stroke="#70bfff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</svg>
