@@ -53,12 +53,52 @@ document.addEventListener("DOMContentLoaded",()=>{
   const selectedYear=timeline.querySelector("#timeline-selected-year");
   const title=timeline.querySelector("#timeline-title");
   const summary=timeline.querySelector("#timeline-summary");
+  const detail=timeline.querySelector("#timeline-detail");
+  let animationVersion=0;
+  const scrambleText=(element,target,version,onComplete)=>{
+    const characters=Array.from(target);
+    const startTime=performance.now();
+    const animate=now=>{
+      if(version!==animationVersion)return;
+      const progress=Math.min((now-startTime)/480,1);
+      const revealedCount=Math.floor(progress*characters.length);
+      element.textContent=characters.map((character,index)=>{
+        if(character===" "||index<revealedCount)return character;
+        return Math.random()<.5?"0":"1";
+      }).join("");
+      if(progress<1){
+        window.requestAnimationFrame(animate);
+        return;
+      }
+      element.textContent=target;
+      onComplete();
+    };
+    window.requestAnimationFrame(animate);
+  };
   points.forEach(point=>{
     point.addEventListener("click",()=>{
+      if(point.getAttribute("aria-pressed")==="true")return;
       points.forEach(item=>item.setAttribute("aria-pressed",String(item===point)));
-      selectedYear.textContent=point.dataset.year;
-      title.textContent=point.dataset.title;
+      const year=point.dataset.year;
+      const heading=point.dataset.title;
       summary.textContent=point.dataset.summary;
+      const version=++animationVersion;
+      const reduceMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduceMotion){
+        selectedYear.textContent=year;
+        title.textContent=heading;
+        detail.removeAttribute("aria-busy");
+        return;
+      }
+      detail.setAttribute("aria-busy","true");
+      let pendingAnimations=2;
+      const finishAnimation=()=>{
+        if(version!==animationVersion)return;
+        pendingAnimations-=1;
+        if(pendingAnimations===0)detail.removeAttribute("aria-busy");
+      };
+      scrambleText(selectedYear,year,version,finishAnimation);
+      scrambleText(title,heading,version,finishAnimation);
     });
   });
 });
@@ -84,6 +124,22 @@ document.addEventListener("DOMContentLoaded",()=>{
   });
   window.addEventListener("scroll",updateVisibility,{passive:true});
   updateVisibility();
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  const progressBar=document.querySelector(".reading-progress");
+  if(!progressBar)return;
+  const progressFill=progressBar.querySelector("span");
+  const updateProgress=()=>{
+    const scrollableHeight=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=scrollableHeight>0
+      ?Math.min(100,Math.max(0,window.scrollY/scrollableHeight*100))
+      :0;
+    progressFill.style.transform=`scaleX(${progress/100})`;
+    progressBar.setAttribute("aria-valuenow",String(Math.round(progress)));
+  };
+  window.addEventListener("scroll",updateProgress,{passive:true});
+  window.addEventListener("resize",updateProgress);
+  updateProgress();
 });
 document.addEventListener("DOMContentLoaded",()=>{
   const savedLayout=localStorage.getItem("project-layout");
@@ -124,7 +180,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 document.addEventListener("DOMContentLoaded",()=>{
   if(!window.matchMedia("(hover: hover) and (pointer: fine)").matches)return;
-  document.querySelectorAll(".toc-section .article-card").forEach(card=>{
+  document.querySelectorAll(".toc-section .article-card, .profile-uiverse-card").forEach(card=>{
     card.addEventListener("pointermove",event=>{
       const bounds=card.getBoundingClientRect();
       card.style.setProperty("--spotlight-x",`${event.clientX-bounds.left}px`);
@@ -458,23 +514,49 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!explorer)return;
   const hotspots=Array.from(explorer.querySelectorAll(".cpu-hotspot"));
 
+  const setCardFace=(wrapper,showBack)=>{
+    const card=wrapper.querySelector(".cpu-card-inner");
+    const front=wrapper.querySelector(".cpu-card-front");
+    const back=wrapper.querySelector(".cpu-card-back");
+    card.classList.toggle("is-flipped",showBack);
+    front.setAttribute("aria-hidden",String(showBack));
+    back.setAttribute("aria-hidden",String(!showBack));
+    front.querySelector(".cpu-card-flip").tabIndex=showBack?-1:0;
+    back.querySelector(".cpu-card-flip").tabIndex=showBack?0:-1;
+  };
+
+  explorer.querySelectorAll(".cpu-card-flip").forEach(button=>{
+    button.addEventListener("click",()=>{
+      const wrapper=button.closest(".cpu-hotspot-wrap");
+      const showBack=button.closest(".cpu-card-face").classList.contains("cpu-card-front");
+      setCardFace(wrapper,showBack);
+      wrapper.querySelector(showBack?".cpu-card-back .cpu-card-flip":".cpu-card-front .cpu-card-flip").focus();
+    });
+  });
+
   hotspots.forEach(hotspot=>{
     hotspot.addEventListener("click",()=>{
       const wrapper=hotspot.closest(".cpu-hotspot-wrap");
       const opening=hotspot.getAttribute("aria-expanded")!=="true";
       hotspots.forEach(item=>{
         item.setAttribute("aria-expanded","false");
-        item.setAttribute("aria-pressed","false");
         item.nextElementSibling.setAttribute("aria-hidden","true");
         item.parentElement.classList.remove("is-active");
+        setCardFace(item.parentElement,false);
       });
       if(opening){
         hotspot.setAttribute("aria-expanded","true");
-        hotspot.setAttribute("aria-pressed","true");
         hotspot.nextElementSibling.setAttribute("aria-hidden","false");
         wrapper.classList.add("is-active");
       }
     });
+  });
+  explorer.addEventListener("keydown",event=>{
+    if(event.key!=="Escape")return;
+    const active=hotspots.find(hotspot=>hotspot.getAttribute("aria-expanded")==="true");
+    if(!active)return;
+    active.click();
+    active.focus();
   });
 });
 document.addEventListener("DOMContentLoaded",()=>{
@@ -505,4 +587,71 @@ document.addEventListener("DOMContentLoaded",()=>{
       :"اكتب كلمة للبحث بين عناوين الأبواب الستة.";
   };
   search.addEventListener("input",updateResults);
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  const navigation=document.querySelector(".chapter-dots");
+  const cards=Array.from(document.querySelectorAll(".toc-section .article-card"));
+  if(!navigation||cards.length===0)return;
+  const links=Array.from(navigation.querySelectorAll("a"));
+
+  const updateCurrentChapter=()=>{
+    const availableCards=cards.filter(card=>!card.hidden);
+    links.forEach((link,index)=>{
+      const item=link.closest("li");
+      if(item)item.hidden=cards[index].hidden;
+    });
+    navigation.hidden=availableCards.length===0;
+    if(availableCards.length===0)return;
+
+    const activeLine=window.innerHeight*0.2;
+    let currentCard=availableCards.find(card=>{
+      const rect=card.getBoundingClientRect();
+      return rect.top<=activeLine&&rect.bottom>=activeLine;
+    });
+    const hashTarget=availableCards.find(card=>`#${card.id}`===window.location.hash);
+    if(hashTarget){
+      const rect=hashTarget.getBoundingClientRect();
+      if(rect.top<=activeLine&&rect.bottom>=activeLine)currentCard=hashTarget;
+    }
+    if(!currentCard){
+      currentCard=availableCards.find(card=>card.getBoundingClientRect().top>activeLine)
+        ||availableCards[availableCards.length-1];
+    }
+    links.forEach((link,index)=>{
+      if(cards[index]===currentCard)link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  window.addEventListener("scroll",updateCurrentChapter,{passive:true});
+  window.addEventListener("resize",updateCurrentChapter);
+  window.addEventListener("hashchange",updateCurrentChapter);
+  const search=document.querySelector("#project-title-search");
+  if(search)search.addEventListener("input",updateCurrentChapter);
+  updateCurrentChapter();
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  const section=document.querySelector(".thermal-section");
+  if(!section)return;
+  let animationFrame=0;
+  const updateThermalGlow=()=>{
+    if(animationFrame)return;
+    animationFrame=window.requestAnimationFrame(()=>{
+      animationFrame=0;
+      const rect=section.getBoundingClientRect();
+      const heat=Math.min(1,Math.max(0,(window.innerHeight-rect.top)/(window.innerHeight+rect.height)));
+      const darkTheme=document.body.dataset.theme==="dark";
+      const coolColor=darkTheme?[11,29,52]:[234,244,255];
+      const hotColor=darkTheme?[92,26,32]:[255,226,221];
+      const color=coolColor.map((value,index)=>Math.round(value+(hotColor[index]-value)*heat));
+      section.style.backgroundColor=`rgb(${color.join(", ")})`;
+      section.style.borderColor=`rgba(239, 68, 68, ${0.1+heat*0.32})`;
+      section.style.boxShadow=`0 12px 30px rgba(11, 99, 206, ${0.1*(1-heat)}), 0 0 ${8+heat*30}px rgba(239, 68, 68, ${heat*0.38})`;
+    });
+  };
+  window.addEventListener("scroll",updateThermalGlow,{passive:true});
+  window.addEventListener("resize",updateThermalGlow,{passive:true});
+  const themeToggle=document.querySelector("#theme-toggle");
+  if(themeToggle)themeToggle.addEventListener("change",updateThermalGlow);
+  updateThermalGlow();
 });

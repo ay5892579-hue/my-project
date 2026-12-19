@@ -10,6 +10,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="reading-progress" role="progressbar" aria-label="تقدم القراءة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span aria-hidden="true"></span>
+  </div>
+  <nav class="chapter-dots" aria-label="التنقل بين أبواب المشروع">
+    <ol>
+      <li><a href="#chapter-1" aria-label="الباب الأول: نمو الطلب الرقمي وطاقة مراكز البيانات" data-label="الباب الأول"><span aria-hidden="true"></span></a></li>
+      <li><a href="#chapter-2" aria-label="الباب الثاني: الحدود الفيزيائية والتبريد" data-label="الباب الثاني"><span aria-hidden="true"></span></a></li>
+      <li><a href="#chapter-3" aria-label="الباب الثالث: مقارنة الخوادم 2010 و2026" data-label="الباب الثالث"><span aria-hidden="true"></span></a></li>
+      <li><a href="#chapter-4" aria-label="الباب الرابع: ثورة المعالجات المتخصصة" data-label="الباب الرابع"><span aria-hidden="true"></span></a></li>
+      <li><a href="#chapter-5" aria-label="الباب الخامس: المستقبل والنتائج والتوصيات" data-label="الباب الخامس"><span aria-hidden="true"></span></a></li>
+      <li><a href="#chapter-6" aria-label="الملحق: المراجع والمصادر الرسمية" data-label="المراجع"><span aria-hidden="true"></span></a></li>
+    </ol>
+  </nav>
   <div class="entry-screen" role="dialog" aria-modal="true" aria-label="شاشة الدخول">
     <div class="entry-screen-content">
       <img class="entry-screen-logo" src="educational-logo.png" alt="شعار تعليمي">
@@ -117,7 +130,7 @@
           <ul class="profile-uiverse-list">
             <li><span class="profile-uiverse-check">✓</span><span><strong>اسم الطالب</strong><small>احمد يوسف شعبان فرج الله<br>حمادة الششتاوي محمد السيد</small></span></li>
             <li><span class="profile-uiverse-check">✓</span><span><strong>المدرسة</strong><small>مدرسة عناني الثانوية المشتركة</small></span></li>
-            <li><span class="profile-uiverse-check">✓</span><span><strong>الصف</strong><small>الصف الثاني الثانوي (البكالوريا المصري)</small></span></li>
+            <li><span class="profile-uiverse-check">✓</span><span><strong>الصف</strong><small>الصف الثاني الثانوي (البكالوريا المصرية)</small></span></li>
             <li><span class="profile-uiverse-check">✓</span><span><strong>العام الدراسي</strong><small>2026 / 2027</small></span></li>
           </ul>
         </div>
@@ -129,31 +142,61 @@
       <div class="cpu-explorer-copy">
         <span class="cpu-explorer-eyebrow">داخل الشريحة</span>
         <h2 id="cpu-explorer-title">أين تذهب طاقة المعالج؟</h2>
-        <p>اضغط على نقطة نابضة لتتعرف إلى دور الجزء في استهلاك الطاقة، وكيف أتاح قانون مور دمج مزيد من الترانزستورات والوظائف.</p>
+        <p>اضغط على نقطة نابضة لعرض بطاقة المكوّن، ثم اقلبها لاكتشاف حقيقة علمية عن استهلاك الطاقة.</p>
         <p class="cpu-explorer-hint">يمكنك استخدام لوحة المفاتيح: انتقل إلى أي نقطة واضغط Enter أو Space.</p>
       </div>
       <figure class="cpu-visual">
         <div class="cpu-diagram-frame">
           <img class="cpu-diagram" src="cpu-die.svg" alt="رسم لمعالج حديث يوضح الأنوية والذاكرة المخبأة ووحدة إدارة الطاقة">
           <div class="cpu-hotspot-wrap cpu-hotspot-cores">
-            <button class="cpu-hotspot" type="button" aria-label="الأنوية: عرض شرح استهلاك الطاقة" aria-controls="cpu-tooltip-cores" aria-describedby="cpu-tooltip-cores" aria-expanded="false"></button>
-            <div class="cpu-tooltip" id="cpu-tooltip-cores" role="tooltip" aria-hidden="true">
-              <strong>الأنوية Cores</strong>
-              <p>تنفّذ التعليمات وتستهلك طاقة أكثر كلما زاد الحمل. أتاح قانون مور دمج أنوية أكثر في المساحة نفسها، لكنه لا يلغي طاقة تشغيلها.</p>
+            <button class="cpu-hotspot" type="button" aria-label="فتح بطاقة الأنوية" aria-controls="cpu-tooltip-cores" aria-expanded="false"></button>
+            <div class="cpu-tooltip" id="cpu-tooltip-cores" role="group" aria-label="بطاقة الأنوية" aria-hidden="true">
+              <div class="cpu-card-inner">
+                <div class="cpu-card-face cpu-card-front" aria-hidden="false">
+                  <strong>الأنوية Cores</strong>
+                  <p>تنفّذ التعليمات وتستهلك طاقة أكثر كلما زاد الحمل. أتاح قانون مور دمج أنوية أكثر في المساحة نفسها، لكنه لا يلغي طاقة تشغيلها.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">اقلب البطاقة للحقيقة العلمية</button>
+                </div>
+                <div class="cpu-card-face cpu-card-back" aria-hidden="true">
+                  <strong>حقيقة علمية</strong>
+                  <p>في نموذج CMOS التقريبي، القدرة الديناميكية تتناسب مع نشاط التبديل والسعة والجهد² والتردد: P ≈ α C V² f. لذلك لرفع الجهد أثر كبير على الطاقة.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">العودة إلى الشرح</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="cpu-hotspot-wrap cpu-hotspot-cache">
-            <button class="cpu-hotspot" type="button" aria-label="الذاكرة المخبأة: عرض شرح استهلاك الطاقة" aria-controls="cpu-tooltip-cache" aria-describedby="cpu-tooltip-cache" aria-expanded="false"></button>
-            <div class="cpu-tooltip" id="cpu-tooltip-cache" role="tooltip" aria-hidden="true">
-              <strong>الذاكرة المخبأة Cache</strong>
-              <p>تقرّب البيانات من الأنوية لتقليل الرجوع للذاكرة الأبطأ. مكّن قانون مور من زيادة سعتها، لكن إبقاءها نشطة والوصول المتكرر إليها يستهلكان طاقة.</p>
+            <button class="cpu-hotspot" type="button" aria-label="فتح بطاقة الذاكرة المخبأة" aria-controls="cpu-tooltip-cache" aria-expanded="false"></button>
+            <div class="cpu-tooltip" id="cpu-tooltip-cache" role="group" aria-label="بطاقة الذاكرة المخبأة" aria-hidden="true">
+              <div class="cpu-card-inner">
+                <div class="cpu-card-face cpu-card-front" aria-hidden="false">
+                  <strong>الذاكرة المخبأة Cache</strong>
+                  <p>تقرّب البيانات من الأنوية لتقليل الرجوع للذاكرة الأبطأ. مكّن قانون مور من زيادة سعتها، لكن إبقاءها نشطة والوصول المتكرر إليها يستهلكان طاقة.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">اقلب البطاقة للحقيقة العلمية</button>
+                </div>
+                <div class="cpu-card-face cpu-card-back" aria-hidden="true">
+                  <strong>حقيقة علمية</strong>
+                  <p>تُبنى معظم مخابئ المعالجات من SRAM؛ لا تحتاج خلاياها إلى تحديث دوري مثل DRAM، لكنها تظل تستهلك طاقة أثناء التشغيل.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">العودة إلى الشرح</button>
+                </div>
+              </div>
             </div>
           </div>
           <div class="cpu-hotspot-wrap cpu-hotspot-power">
-            <button class="cpu-hotspot" type="button" aria-label="إدارة الطاقة: عرض شرح استهلاك الطاقة" aria-controls="cpu-tooltip-power" aria-describedby="cpu-tooltip-power" aria-expanded="false"></button>
-            <div class="cpu-tooltip" id="cpu-tooltip-power" role="tooltip" aria-hidden="true">
-              <strong>إدارة الطاقة والساعة</strong>
-              <p>تضبط الجهد والتردد حسب الحاجة. زاد التصغير الوظائف الممكنة على الشريحة، لكن رفع الجهد والتردد يرفع الاستهلاك والحرارة؛ لذلك تُستخدم حالات الخمول والتحكم الديناميكي بالتردد.</p>
+            <button class="cpu-hotspot" type="button" aria-label="فتح بطاقة إدارة الطاقة" aria-controls="cpu-tooltip-power" aria-expanded="false"></button>
+            <div class="cpu-tooltip" id="cpu-tooltip-power" role="group" aria-label="بطاقة إدارة الطاقة والساعة" aria-hidden="true">
+              <div class="cpu-card-inner">
+                <div class="cpu-card-face cpu-card-front" aria-hidden="false">
+                  <strong>إدارة الطاقة والساعة</strong>
+                  <p>تضبط الجهد والتردد حسب الحاجة. زاد التصغير الوظائف الممكنة على الشريحة، لكن رفع الجهد والتردد يرفع الاستهلاك والحرارة؛ لذلك تُستخدم حالات الخمول والتحكم الديناميكي بالتردد.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">اقلب البطاقة للحقيقة العلمية</button>
+                </div>
+                <div class="cpu-card-face cpu-card-back" aria-hidden="true">
+                  <strong>حقيقة علمية</strong>
+                  <p>تقلل تقنية بوابة الساعة (Clock gating) تبدّل الساعة في الأجزاء غير المستخدمة، فتخفض نشاط الدائرة واستهلاكها الديناميكي دون إيقاف الشريحة كاملة.</p>
+                  <button class="cpu-card-flip" type="button" tabindex="-1">العودة إلى الشرح</button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -243,12 +286,12 @@
         <p class="heading-search-status" id="project-title-search-status" role="status" aria-live="polite" aria-atomic="true">اكتب كلمة للبحث بين عناوين الأبواب الستة.</p>
       </div>
       <div class="article-grid" id="project-section-cards">
-        <a class="article-card uiverse-gradient-card featured" href="article-1.html"><div class="uiverse-card-inner"><span class="card-number">01</span><div><small>الباب الأول</small><h3>نمو الطلب الرقمي وطاقة مراكز البيانات</h3><p>من الحوسبة السحابية والهواتف الذكية إلى الذكاء الاصطناعي.</p></div></div></a>
-        <a class="article-card uiverse-gradient-card" href="article-2.html"><div class="uiverse-card-inner"><span class="card-number">02</span><div><small>الباب الثاني</small><h3>الحدود الفيزيائية والتبريد</h3><p>التسرب الكمي، الانهيار الحراري، والتبريد السائل.</p></div></div></a>
-        <a class="article-card uiverse-gradient-card" href="article-3.html"><div class="uiverse-card-inner"><span class="card-number">03</span><div><small>الباب الثالث</small><h3>مقارنة الخوادم 2010 و2026</h3><p>الأنوية والذاكرة والسرعة وإدارة الطاقة والأداء لكل واط.</p></div></div></a>
-        <a class="article-card uiverse-gradient-card" href="article-4.html"><div class="uiverse-card-inner"><span class="card-number">04</span><div><small>الباب الرابع</small><h3>ثورة المعالجات المتخصصة</h3><p>دور وحدات GPU وTPU في رفع كفاءة الذكاء الاصطناعي.</p></div></div></a>
-        <a class="article-card uiverse-gradient-card" href="article-5.html"><div class="uiverse-card-inner"><span class="card-number">05</span><div><small>الباب الخامس</small><h3>المستقبل والنتائج والتوصيات</h3><p>الحوسبة النانوية والضوئية، الاستنتاجات وخطط العمل.</p></div></div></a>
-        <a class="article-card uiverse-gradient-card" href="references.html"><div class="uiverse-card-inner"><span class="card-number">06</span><div><small>الملحق</small><h3>المراجع والمصادر الرسمية</h3><p>قائمة المصادر العلمية والمؤسساتية الموثوقة.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card featured" id="chapter-1" href="article-1.html"><div class="uiverse-card-inner"><span class="card-number">01</span><div><small>الباب الأول</small><h3>نمو الطلب الرقمي وطاقة مراكز البيانات</h3><p>من الحوسبة السحابية والهواتف الذكية إلى الذكاء الاصطناعي.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card" id="chapter-2" href="article-2.html"><div class="uiverse-card-inner"><span class="card-number">02</span><div><small>الباب الثاني</small><h3>الحدود الفيزيائية والتبريد</h3><p>التسرب الكمي، الانهيار الحراري، والتبريد السائل.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card" id="chapter-3" href="article-3.html"><div class="uiverse-card-inner"><span class="card-number">03</span><div><small>الباب الثالث</small><h3>مقارنة الخوادم 2010 و2026</h3><p>الأنوية والذاكرة والسرعة وإدارة الطاقة والأداء لكل واط.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card" id="chapter-4" href="article-4.html"><div class="uiverse-card-inner"><span class="card-number">04</span><div><small>الباب الرابع</small><h3>ثورة المعالجات المتخصصة</h3><p>دور وحدات GPU وTPU في رفع كفاءة الذكاء الاصطناعي.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card" id="chapter-5" href="article-5.html"><div class="uiverse-card-inner"><span class="card-number">05</span><div><small>الباب الخامس</small><h3>المستقبل والنتائج والتوصيات</h3><p>الحوسبة النانوية والضوئية، الاستنتاجات وخطط العمل.</p></div></div></a>
+        <a class="article-card uiverse-gradient-card" id="chapter-6" href="references.html"><div class="uiverse-card-inner"><span class="card-number">06</span><div><small>الملحق</small><h3>المراجع والمصادر الرسمية</h3><p>قائمة المصادر العلمية والمؤسساتية الموثوقة.</p></div></div></a>
       </div>
     </section>
     <section class="key-finding"><div><span>الخلاصة المختصرة</span><h2>الكفاءة لكل عملية تحسّنت، لكن الطلب الكلي يرتفع أسرع.</h2></div><p>أصبح تصغير المعالجات غير كافٍ وحده لخفض استهلاك الخوادم، إذ دخلت في المعادلة قيود الفيزياء والتبريد، ونمو تطبيقات الذكاء الاصطناعي والخدمات الرقمية.</p></section>
